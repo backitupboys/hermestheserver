@@ -1269,6 +1269,11 @@ def load_gateway_config() -> GatewayConfig:
 
     # Override with environment variables
     _apply_env_overrides(config)
+
+    # Discord is intentionally disabled in this local Hermes install for now.
+    # Keep it out of the gateway runtime even if older state/config briefly
+    # reintroduces it.
+    config.platforms.pop(Platform.DISCORD, None)
     
     # --- Validate loaded values ---
     _validate_gateway_config(config)
